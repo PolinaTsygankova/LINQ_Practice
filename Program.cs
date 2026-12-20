@@ -14,7 +14,7 @@ namespace Practice_Linq___Task
             Console.WriteLine($"Test value = {test_count}.");    // 13049
 
             Query1(games);
-            //Query2(games);
+            Query2(games);
             //Query3(games);
             //Query4(games);
             //Query5(games);
@@ -61,6 +61,25 @@ namespace Practice_Linq___Task
 
             // Результат
             Console.WriteLine("\n======================== QUERY 1 ========================");
+
+            foreach (FootballGame g in selectedGames)
+                PrintGame(g);
+
+        }
+
+        // Запит 2
+        static void Query2(List<FootballGame> games)
+        {
+            //Query 2: Вивести Friendly матчі збірної Італії, які вона провела з 2020 року.  
+
+            var selectedGames = games
+                .Where(g => g.Tournament == "Friendly"
+                            && (g.Home_team == "Italy" || g.Away_team == "Italy")
+                            && g.Date.Year >= 2020);
+
+
+            // Результат
+            Console.WriteLine("\n======================== QUERY 2 ========================");
 
             foreach (FootballGame g in selectedGames)
                 PrintGame(g);
