@@ -22,7 +22,7 @@ namespace Practice_Linq___Task
             Query7(games);
             Query8(games);
             Query9(games);
-            //Query10(games);
+            Query10(games);
             //Query11(games);
             //Query12(games);
             //Query13(games);
@@ -236,5 +236,26 @@ namespace Practice_Linq___Task
                 Console.WriteLine($"{g.MatchYear} | {g.Game} | {g.Result}");
 
         }
+
+        // Запит 10
+        static void Query10(List<FootballGame> games)
+        {
+            //Query 10: Вивести з 5-го по 10-тий (включно) матчі Gold Cup, які відбулися у липні 2023 р.
+
+            var selectedGames = games
+                .Where(g => g.Tournament == "Gold Cup" && g.Date.Year == 2023 && g.Date.Month == 7)
+                .OrderBy(g => g.Date)
+                .Skip(4)
+                .Take(6);
+
+
+            // Результат
+            Console.WriteLine("\n======================== QUERY 10 ========================");
+
+            foreach (FootballGame g in selectedGames)
+                PrintGame(g);
+
+        }
+
     }
 }
