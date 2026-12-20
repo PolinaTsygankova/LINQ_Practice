@@ -16,7 +16,7 @@ namespace Practice_Linq___Task
             Query1(games);
             Query2(games);
             Query3(games);
-            //Query4(games);
+            Query4(games);
             //Query5(games);
             //Query6(games);
             //Query7(games);
@@ -99,6 +99,24 @@ namespace Practice_Linq___Task
 
             // Результат
             Console.WriteLine("\n======================== QUERY 3 ========================");
+
+            foreach (FootballGame g in selectedGames)
+                PrintGame(g);
+        }
+
+        // Запит 4
+        static void Query4(List<FootballGame> games)
+        {
+            //Query 4: Вивести всі матчі збірної Германії з 2018 року по 2020 рік (включно), в яких вона на виїзді програла.
+
+            var selectedGames = games
+                .Where(g => g.Away_team == "Germany"
+                            && g.Date.Year >= 2018 && g.Date.Year <= 2020
+                            && g.Away_score < g.Home_score);
+
+
+            // Результат
+            Console.WriteLine("\n======================== QUERY 4 ========================");
 
             foreach (FootballGame g in selectedGames)
                 PrintGame(g);
