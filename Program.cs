@@ -27,7 +27,7 @@ namespace Practice_Linq___Task
             Query12(games);
             Query13(games);
             Query14(games);
-            //Query15(games);
+            Query15(games);
         }
 
         // Десеріалізація json-файлу у колекцію List<FootballGame>
@@ -352,6 +352,33 @@ namespace Practice_Linq___Task
 
             foreach (var t in selectedGames)
                 Console.WriteLine($"{t.Tournament} - {t.AvgGoals:F2}");
+
+        }
+
+        // Запит 15 (**)
+        static void Query15(List<FootballGame> games)
+        {
+            //Query 15: Вивести команди відсортовані за алфавітом, які за вечь час зіграли всього 1 гру.
+            //Вихідні команди повині мати властивості: Team - назва команди, Count - кількість ігор.  
+
+            var selectedGames = games
+                .Select(g => g.Home_team)
+                .Concat(games.Select(g => g.Away_team))
+                .GroupBy(t => t)
+                .Select(gr => new
+                {
+                    Team = gr.Key,
+                    Count = gr.Count()
+                })
+                .Where(t => t.Count == 1)
+                .OrderBy(t => t.Team);
+
+
+            // Результат
+            Console.WriteLine("\n======================== QUERY 15 ========================");
+
+            foreach (var t in selectedGames)
+                Console.WriteLine($"{t.Team} - {t.Count}");
 
         }
     }
