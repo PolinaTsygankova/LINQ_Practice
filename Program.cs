@@ -1,0 +1,54 @@
+using Newtonsoft.Json;
+
+namespace Practice_Linq___Task
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string path = @"../../../data/results_2010.json";
+
+            List<FootballGame> games = ReadFromFileJson(path);
+
+            int test_count = games.Count();
+            Console.WriteLine($"Test value = {test_count}.");    // 13049
+
+            //Query1(games);
+            //Query2(games);
+            //Query3(games);
+            //Query4(games);
+            //Query5(games);
+            //Query6(games);
+            //Query7(games);
+            //Query8(games);
+            //Query9(games);
+            //Query10(games);
+            //Query11(games);
+            //Query12(games);
+            //Query13(games);
+            //Query14(games);
+            //Query15(games);
+        }
+
+        // Десеріалізація json-файлу у колекцію List<FootballGame>
+        static List<FootballGame> ReadFromFileJson(string path)
+        {
+
+            var reader = new StreamReader(path);
+            string jsondata = reader.ReadToEnd();
+
+            List<FootballGame> games = JsonConvert.DeserializeObject<List<FootballGame>>(jsondata);
+
+
+            return games;
+
+        }
+
+        // Допоміжний метод для виводу одного матчу
+        static void PrintGame(FootballGame g)
+        {
+            Console.WriteLine($"{g.Date:yyyy-MM-dd} | {g.Home_team} {g.Home_score}:{g.Away_score} {g.Away_team} | {g.Tournament} | {g.City}, {g.Country}");
+        }
+
+    }
+}
