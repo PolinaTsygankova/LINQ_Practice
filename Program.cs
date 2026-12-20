@@ -13,7 +13,7 @@ namespace Practice_Linq___Task
             int test_count = games.Count();
             Console.WriteLine($"Test value = {test_count}.");    // 13049
 
-            //Query1(games);
+            Query1(games);
             //Query2(games);
             //Query3(games);
             //Query4(games);
@@ -50,5 +50,21 @@ namespace Practice_Linq___Task
             Console.WriteLine($"{g.Date:yyyy-MM-dd} | {g.Home_team} {g.Home_score}:{g.Away_score} {g.Away_team} | {g.Tournament} | {g.City}, {g.Country}");
         }
 
+        // Запит 1
+        static void Query1(List<FootballGame> games)
+        {
+            //Query 1: Вивести всі матчі, які відбулися в Україні у 2012 році.
+
+            var selectedGames = games
+                .Where(g => g.Country == "Ukraine" && g.Date.Year == 2012);
+
+
+            // Результат
+            Console.WriteLine("\n======================== QUERY 1 ========================");
+
+            foreach (FootballGame g in selectedGames)
+                PrintGame(g);
+
+        }
     }
 }
