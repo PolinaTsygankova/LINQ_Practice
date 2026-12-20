@@ -24,7 +24,7 @@ namespace Practice_Linq___Task
             Query9(games);
             Query10(games);
             Query11(games);
-            //Query12(games);
+            Query12(games);
             //Query13(games);
             //Query14(games);
             //Query15(games);
@@ -275,6 +275,32 @@ namespace Practice_Linq___Task
 
             foreach (string country in selectedGames)
                 Console.WriteLine(country);
+
+        }
+
+        // Запит 12
+        static void Query12(List<FootballGame> games)
+        {
+            //Query 12: Вивести назви турнірів, кількість ігор яких з 2022 року більша за 200. Турніри відсортувати за кількістю ігор за спаданням.
+            //Вихідні турніри повині мати властивості: Tournament - назва турніру, Count - кількість ігор.   
+
+            var selectedGames = games
+                .Where(g => g.Date.Year >= 2022)
+                .GroupBy(g => g.Tournament)
+                .Select(gr => new
+                {
+                    Tournament = gr.Key,
+                    Count = gr.Count()
+                })
+                .Where(t => t.Count > 200)
+                .OrderByDescending(t => t.Count);
+
+
+            // Результат
+            Console.WriteLine("\n======================== QUERY 12 ========================");
+
+            foreach (var t in selectedGames)
+                Console.WriteLine($"{t.Tournament} - {t.Count}");
 
         }
     }
